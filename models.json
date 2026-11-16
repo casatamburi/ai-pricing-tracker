@@ -8,7 +8,7 @@
       "output_tokens": 400000,
       "cache_hit_fraction_of_input": 0.1
     },
-    "last_updated": "2026-11-09"
+    "last_updated": "2026-11-16"
   },
   "models": [
     {
@@ -600,9 +600,11 @@
       "output_per_m": 50.0,
       "aa_blended": 7.17,
       "aa_index": "highest on AA Intelligence Index at launch",
-      "notes": "Same base rates as Fable 5 ($10/$50); only cache reads changed, cut 75% to $0.25 per 1M tokens. Confirmed current on Anthropic's pricing page.",
+      "notes": "Same base rates as Fable 5 ($10/$50); only cache reads changed, cut 75% to $0.25 per 1M tokens. Confirmed current on Anthropic's pricing page. Anthropic released Claude Fable 5.2 (and its restricted Mythos 5.2 twin) on November 9, 2026 at $8/$40 per 1M tokens, a 20% cut from Fable 5.1's $10/$50, with cache reads at $0.20; Fable 5.1 is now legacy.",
       "flagged": true,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "Claude Fable 5.2",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -1317,6 +1319,90 @@
       "aa_index": "—",
       "notes": "Specialized cybersecurity variant of GPT-6 Astra requiring Daybreak Red access and approval; not generally available.",
       "flagged": true,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "Gemini 4 Hydrogen",
+      "vendor": "Google · 2026-11-12 · closed",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        }
+      ],
+      "architecture": "Not disclosed (adapted from Gemini 4 Carbon)",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 1.5,
+      "output_per_m": 7.5,
+      "aa_blended": 0.0,
+      "aa_index": "51 (high), 54 (xhigh)",
+      "notes": "Fast agentic tier replacing Gemini 3.8 Flash, flat pricing across the unified 1M-token window with cached input at $0.075/M.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "Claude Fable 5.2",
+      "vendor": "Anthropic · 2026-11-09 · closed",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        }
+      ],
+      "architecture": "Not disclosed",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 8.0,
+      "output_per_m": 40.0,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "Successor to Fable 5.1 priced 20% lower at $8/$40; 128K max output, June 2026 cutoff, optional fast mode at $16/$80; safeguarded twin of Mythos 5.2.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "Muse Ember 1.0",
+      "vendor": "Meta · 2026-11-09 · proprietary (hosted, no weights)",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        }
+      ],
+      "architecture": "Not disclosed",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 0.1,
+      "output_per_m": 0.5,
+      "aa_blended": 0.0,
+      "aa_index": "36",
+      "notes": "Meta's smallest Muse model for high-volume agent execution; $0.10/$0.50 up to 200K input then $0.30/$1.50, cached input $0.004/M, 512K max output.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "chinese",
+      "name": "ERNIE 5.5 Flash Preview",
+      "vendor": "Baidu · 2026-11-11 · proprietary (preview)",
+      "badges": [
+        {
+          "label": "CN",
+          "type": "chinese"
+        }
+      ],
+      "architecture": "MoE",
+      "active_params": "14B / 280B total",
+      "context": "1M",
+      "input_per_m": 0.28,
+      "output_per_m": 1.13,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "Baidu Qianfan USD rate card lists $0.28/$1.13 (cached input $0.028); a separate Chinese CNY promo rate converts to roughly $0.15/$0.60; intermediate post-training preview checkpoint.",
+      "flagged": false,
       "intel_v41": null
     }
   ]
