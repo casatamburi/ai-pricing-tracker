@@ -8,7 +8,7 @@
       "output_tokens": 400000,
       "cache_hit_fraction_of_input": 0.1
     },
-    "last_updated": "2026-11-16"
+    "last_updated": "2026-11-23"
   },
   "models": [
     {
@@ -578,10 +578,12 @@
       "input_per_m": 10.0,
       "output_per_m": 50.0,
       "aa_blended": 0.0,
-      "aa_index": "53 (max, v4.3.2)",
-      "notes": "OpenAI flagship, released Sept 3, 2026; standard $10/$50, cached input $1.00, cache writes $12.50. Long-context (>272K) reprices to $20/$75. Artificial Analysis Intelligence Index 53 at max reasoning effort (v4.3.2).",
+      "aa_index": "53 at max reasoning effort (AA v4.3.2); GPT-6.2 Astra successor scores ~62",
+      "notes": "OpenAI flagship, released Sept 3, 2026; standard $10/$50, cached input $1.00, cache writes $12.50; long-context (>272K) reprices to $20/$75. Now superseded by GPT-6.2 Astra (shipped Nov 17, 2026 at $8/$40, cached $0.40), which scores ~62 on the AA Intelligence Index vs GPT-6 Astra's 57; GPT-6 Astra's own $10/$50 rate is unchanged and it remains available.",
       "flagged": true,
-      "intel_v41": 53
+      "intel_v41": 53,
+      "superseded_by": "GPT-6.2 Astra",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -623,9 +625,11 @@
       "output_per_m": 3.75,
       "aa_blended": 0.0,
       "aa_index": "59 (AA agentic reasoning)",
-      "notes": "Introductory pricing $0.75/$3.75 through Dec 31 2026; standard rate rises to $1.50/$7.50 on Jan 1 2027 per Google docs. Confirmed current.",
+      "notes": "Introductory pricing $0.75/$3.75 through Dec 31 2026; standard rate rises to $1.50/$7.50 on Jan 1 2027 per Google docs. Confirmed current. Google released Gemini 4 Hydrogen on Nov 12, 2026 as the fast tier replacing Gemini 3.8 Flash at $1.50/$7.50 flat across 1M context; 3.8 Flash's $0.75/$3.75 intro rate runs through Dec 31, 2026 then rises to match Hydrogen.",
       "flagged": true,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "Gemini 4 Hydrogen",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -888,10 +892,12 @@
       "input_per_m": 2.0,
       "output_per_m": 10.0,
       "aa_blended": 0.0,
-      "aa_index": "AA-Omniscience 42",
-      "notes": "Released at DevDay 2026; OpenAI lists $2/$10 standard with $0.10 cached input, positioned as near-Astra at one-fifth of Astra's price.",
+      "aa_index": "GPT-6.2 Sol successor scores up to 57 (Max) on AA Index v4.3.2",
+      "notes": "Released at DevDay 2026; OpenAI lists $2/$10 standard with $0.10 cached input, positioned as near-Astra at one-fifth of Astra's price. Now followed by GPT-6.2 Sol (Nov 17, 2026) at the same unchanged $2/$10 ($0.10 cached), which scores up to 57 on the AA Intelligence Index at max effort.",
       "flagged": true,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "GPT-6.2 Sol",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -1402,6 +1408,111 @@
       "aa_blended": 0.0,
       "aa_index": "—",
       "notes": "Baidu Qianfan USD rate card lists $0.28/$1.13 (cached input $0.028); a separate Chinese CNY promo rate converts to roughly $0.15/$0.60; intermediate post-training preview checkpoint.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "GPT-6.2 Astra",
+      "vendor": "OpenAI · 2026-11-17 · closed",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "oai"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1.05M",
+      "input_per_m": 8.0,
+      "output_per_m": 40.0,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "OpenAI's new flagship at $8/$40, 20% below GPT-6 Astra, with a 1.05M token context window.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "GPT-6.2 Sol",
+      "vendor": "OpenAI · 2026-11-17 · closed",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "oai"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1.05M",
+      "input_per_m": 2.0,
+      "output_per_m": 10.0,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "Everyday model keeping GPT-6.1 Sol's rates of $2/$10 with a 1.05M token context window.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "Gemini 4 Neon",
+      "vendor": "Google · 2026-11-18 · closed",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 3.0,
+      "output_per_m": 15.0,
+      "aa_blended": 0.0,
+      "aa_index": "61",
+      "notes": "Mid-tier Gemini 4 model at $3/$15 on the paid Gemini API, cached input $0.15; output includes thinking tokens.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "chinese",
+      "name": "Qwen4 Max",
+      "vendor": "Alibaba · 2026-11-16 · closed",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "chinese"
+        }
+      ],
+      "architecture": "MoE",
+      "active_params": "— / 2.4T total",
+      "context": "1M",
+      "input_per_m": 1.5,
+      "output_per_m": 4.5,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "Alibaba's new flagship, GA Nov 16 at $1.50/$4.50 on QwenCloud international list, ~25% below Qwen3.8 Max.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "chinese",
+      "name": "Kimi K3.1 Pro Prime",
+      "vendor": "Moonshot AI · 2026-11-20 · closed",
+      "badges": [
+        {
+          "label": "CN",
+          "type": "chinese"
+        }
+      ],
+      "architecture": "MoE",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 4.0,
+      "output_per_m": 20.0,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "New Moonshot model served on Alibaba Cloud at $4/$20 (Singapore/global); cn-beijing lists $3.67/$19.22.",
       "flagged": false,
       "intel_v41": null
     }
