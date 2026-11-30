@@ -8,7 +8,7 @@
       "output_tokens": 400000,
       "cache_hit_fraction_of_input": 0.1
     },
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   },
   "models": [
     {
@@ -28,10 +28,10 @@
       "output_per_m": 50.0,
       "aa_blended": 8.5,
       "aa_index": "#1 ~62",
-      "notes": "No long-ctx surcharge. Anthropic shipped Fable 5.1 on Sept 1, 2026 as the successor, keeping the same $10/$50 base rate but cutting cache reads 75% from $1.00 to $0.25/M.",
+      "notes": "No long-ctx surcharge. Anthropic shipped Fable 5.1 on Sept 1, 2026 as the successor, keeping the same $10/$50 base rate but cutting cache reads 75% from $1.00 to $0.25/M. Fable 5 was first replaced by Fable 5.1. Fable 5.1 has since been replaced by <cite index=\"8-2\">Fable 5.2, out since November 9, 2026, at $8 and $40.</cite>",
       "flagged": false,
       "intel_v41": 60,
-      "superseded_by": "Claude Fable 5.1",
+      "superseded_by": "Claude Fable 5.2",
       "deprecated": true
     },
     {
@@ -97,7 +97,7 @@
       "output_per_m": 20.0,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "GA Jul 9. Aug 21 2026 cut: in $5→$4, out $30→$20, cached $0.50→$0.40 — promo rate guaranteed through Nov 21 2026. >272K ctx tier $8/$30. Cache writes 1.25×, 30-min min cache life. OpenAI's GPT-6 line (GPT-6 Sol, then GPT-6.1 Sol at DevDay Sept 29, 2026) supersedes GPT-5.6 Sol at $2/$10, half the price; GPT-5.6 Sol remains available at its $4/$20 promo rate. OpenAI's GPT-6 Sol (Sept 22) and GPT-6.1 Sol (DevDay Sept 29, 2026) supersede GPT-5.6 Sol at $2/$10, half the price; GPT-5.6 Sol stays available at its $4/$20 promo through Nov 21, 2026.",
+      "notes": "GA Jul 9. Aug 21 2026 cut: in $5→$4, out $30→$20, cached $0.50→$0.40 — promo rate guaranteed through Nov 21 2026. >272K ctx tier $8/$30. Cache writes 1.25×, 30-min min cache life. OpenAI's GPT-6 line (GPT-6 Sol, then GPT-6.1 Sol at DevDay Sept 29, 2026) supersedes GPT-5.6 Sol at $2/$10, half the price; GPT-5.6 Sol remains available at its $4/$20 promo rate. OpenAI's GPT-6 Sol (Sept 22) and GPT-6.1 Sol (DevDay Sept 29, 2026) supersede GPT-5.6 Sol at $2/$10, half the price; GPT-5.6 Sol stays available at its $4/$20 promo through Nov 21, 2026. <cite index=\"149-3\">OpenAI's pricing page lists GPT-6 Sol and GPT-6.1 Sol at $2/$10 per 1M tokens, half GPT-5.6 Sol's promotional $4/$20.</cite> GPT-6.2 Sol is now the current Sol model.",
       "flagged": true,
       "intel_v41": 59,
       "price_history": [
@@ -115,7 +115,7 @@
           "reason": "Aug 21 2026 promotional cut: input -20%, output -33%; guaranteed through Nov 21 2026."
         }
       ],
-      "superseded_by": "GPT-6 Sol / GPT-6.1 Sol",
+      "superseded_by": "GPT-6.2 Sol",
       "deprecated": true
     },
     {
@@ -456,10 +456,10 @@
       "output_per_m": 6.0,
       "aa_blended": 0.0,
       "aa_index": "56 (Artificial Analysis Intelligence Index, max effort)",
-      "notes": "Replaces Qwen3.7 Max. 2.4T MoE flagship; $2/$6 uniform on OpenRouter & Alibaba Intl (Singapore); CN-mainland ~60-70% cheaper. Cache read $0.25/M. Open weights released. AA Intelligence Index 56 (max effort, after re-run on Alibaba's public API; an earlier run showed 53). Alibaba added Qwen3.8 Max Prime (Sept 23, 2026) as a higher-throughput SKU at $4/$12 ($0.50 cache); standard Qwen3.8 Max and the 0902 snapshot stay at $2/$6.",
+      "notes": "Replaces Qwen3.7 Max. 2.4T MoE flagship; $2/$6 uniform on OpenRouter & Alibaba Intl (Singapore); CN-mainland ~60-70% cheaper. Cache read $0.25/M. Open weights released. AA Intelligence Index 56 (max effort, after re-run on Alibaba's public API; an earlier run showed 53). Alibaba added Qwen3.8 Max Prime (Sept 23, 2026) as a higher-throughput SKU at $4/$12 ($0.50 cache); standard Qwen3.8 Max and the 0902 snapshot stay at $2/$6. <cite index=\"46-8\">Qwen4 Max went on sale on November 16, 2026 under the model ID qwen4-max, priced 25% below Qwen3.8 Max, the flagship it replaces.</cite>",
       "flagged": true,
       "intel_v41": 56,
-      "superseded_by": "Qwen3.8 Max Prime",
+      "superseded_by": "Qwen4 Max",
       "deprecated": true
     },
     {
@@ -669,10 +669,10 @@
       "output_per_m": 6.0,
       "aa_blended": 0.0,
       "aa_index": "45.42 (v4.3.2)",
-      "notes": "Coding/agent-focused post-training snapshot; same $2/$6 price ($0.25 cache read) and architecture as Qwen3.8 Max. Alibaba added Qwen3.8 Max Prime on Sept 23, 2026 as a higher-throughput SKU at $4/$12 ($0.50 cache); the 0902 snapshot remains at $2/$6.",
+      "notes": "Coding/agent-focused post-training snapshot; same $2/$6 price ($0.25 cache read) and architecture as Qwen3.8 Max. Alibaba added Qwen3.8 Max Prime on Sept 23, 2026 as a higher-throughput SKU at $4/$12 ($0.50 cache); the 0902 snapshot remains at $2/$6. Qwen4 Max replaced the Qwen3.8 Max line as Alibaba's flagship. <cite index=\"187-1\">Qwen3.8 Max still costs $2 and $6.</cite>",
       "flagged": true,
       "intel_v41": null,
-      "superseded_by": "Qwen3.8 Max Prime",
+      "superseded_by": "Qwen4 Max",
       "deprecated": true
     },
     {
@@ -696,9 +696,11 @@
       "output_per_m": 0.66,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "MIT-licensed multimodal MoE; US-hosted rate shown is Fireworks ($0.22/$0.66); DeepSeek's own CN-direct API is $0.15/$0.60 off-peak, $0.30/$1.20 peak.",
+      "notes": "MIT-licensed multimodal MoE; US-hosted rate shown is Fireworks ($0.22/$0.66); DeepSeek's own CN-direct API is $0.15/$0.60 off-peak, $0.30/$1.20 peak. <cite index=\"52-4\">On 17 October 2026, deepseek-flash was updated to V4.1-Flash-1017 at the same price.</cite>",
       "flagged": false,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "DeepSeek V4.1 Flash 1017",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -936,8 +938,8 @@
       "input_per_m": 2.0,
       "output_per_m": 10.0,
       "aa_blended": 0.0,
-      "aa_index": "AA-Omniscience 42",
-      "notes": "Introductory API rate $2/$10 (standard $4/$20, 95% cache discount); access limited to Fairwind cyber-defender partners at launch, no general availability date.",
+      "aa_index": "50 (high)",
+      "notes": "Introductory rate is $2/$10 through Nov 30, 2026, then $4/$20 from Dec 1, 2026. Correction: Argon is available to all paid Gemini API users, not only Fairwind partners. <cite index=\"24-6\">Artificial Analysis Intelligence Index: Argon (high) scores 50.</cite>",
       "flagged": true,
       "intel_v41": null
     },
@@ -1234,9 +1236,9 @@
       "input_per_m": 2.0,
       "output_per_m": 10.0,
       "aa_blended": 0.0,
-      "aa_index": "59 (Artificial Analysis Intelligence Index v5)",
-      "notes": "Launched Oct 28 2026 at introductory $2/$10, rising to $4/$20 after the undated intro period; cached input 95% off.",
-      "flagged": false,
+      "aa_index": "60 (high)",
+      "notes": "Generally available Nov 10, 2026. The intro rate is not undated: <cite index=\"23-1,23-2\">Carbon and Argon carry introductory rates of $2/$10 through November 30, 2026, and both double to $4/$20 on December 1.</cite> AA Intelligence Index: 60 (high).",
+      "flagged": true,
       "intel_v41": null
     },
     {
@@ -1343,9 +1345,9 @@
       "input_per_m": 1.5,
       "output_per_m": 7.5,
       "aa_blended": 0.0,
-      "aa_index": "51 (high), 54 (xhigh)",
-      "notes": "Fast agentic tier replacing Gemini 3.8 Flash, flat pricing across the unified 1M-token window with cached input at $0.075/M.",
-      "flagged": false,
+      "aa_index": "54 (xhigh); 51 (high)",
+      "notes": "Fast agentic tier replacing Gemini 3.8 Flash, at a flat $1.50/$7.50 with $0.075 cached input. <cite index=\"23-5\">It scores 51 (High) to 54 (Xhigh) on the Artificial Analysis Intelligence Index.</cite>",
+      "flagged": true,
       "intel_v41": null
     },
     {
@@ -1469,9 +1471,9 @@
       "input_per_m": 3.0,
       "output_per_m": 15.0,
       "aa_blended": 0.0,
-      "aa_index": "61",
-      "notes": "Mid-tier Gemini 4 model at $3/$15 on the paid Gemini API, cached input $0.15; output includes thinking tokens.",
-      "flagged": false,
+      "aa_index": "61 (xhigh)",
+      "notes": "Mid-tier Gemini 4 model at $3/$15 with $0.15 cached input; output includes thinking tokens. <cite index=\"24-6\">Artificial Analysis Intelligence Index: Neon (xhigh) scores 61.</cite>",
+      "flagged": true,
       "intel_v41": null
     },
     {
