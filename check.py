@@ -27,7 +27,7 @@ GMAIL_APP_PW = os.environ["GMAIL_APP_PASSWORD"]
 MAIL_TO = os.environ.get("MAIL_TO", GMAIL_USER)
 PAGES_URL = os.environ.get("PAGES_URL", "(set PAGES_URL secret)")
 
-MODEL = "claude-opus-4-8"
+MODEL = "claude-opus-5-5"   # 30/11/2026: from Opus 4.8 ($5/$25) to Opus 5.5 ($4/$20), official Anthropic price list
 
 # --- deterministic guardrails (these replace the human "verify" step) -------
 PRICE_MIN, PRICE_MAX = 0.001, 500.0   # USD per 1M tokens, plausible envelope
