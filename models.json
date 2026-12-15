@@ -8,7 +8,7 @@
       "output_tokens": 400000,
       "cache_hit_fraction_of_input": 0.1
     },
-    "last_updated": "2026-12-07"
+    "last_updated": "2026-12-15"
   },
   "models": [
     {
@@ -97,7 +97,7 @@
       "output_per_m": 30.0,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "GA Jul 9. Aug 21 2026 cut: in $5→$4, out $30→$20, cached $0.50→$0.40 — promo rate guaranteed through Nov 21 2026. >272K ctx tier $8/$30. Cache writes 1.25×, 30-min min cache life. OpenAI's GPT-6 line (GPT-6 Sol, then GPT-6.1 Sol at DevDay Sept 29, 2026) supersedes GPT-5.6 Sol at $2/$10, half the price; GPT-5.6 Sol remains available at its $4/$20 promo rate. OpenAI's GPT-6 Sol (Sept 22) and GPT-6.1 Sol (DevDay Sept 29, 2026) supersede GPT-5.6 Sol at $2/$10, half the price; GPT-5.6 Sol stays available at its $4/$20 promo through Nov 21, 2026. <cite index=\"149-3\">OpenAI's pricing page lists GPT-6 Sol and GPT-6.1 Sol at $2/$10 per 1M tokens, half GPT-5.6 Sol's promotional $4/$20.</cite> GPT-6.2 Sol is now the current Sol model.",
+      "notes": "GA Jul 9. The Aug 21, 2026 promo ($4/$20, cached $0.40) was extended past Nov 21 to Nov 30, 2026 and has now ended. Current rates are back to $5/$30 with $0.50 cached input. GPT-6.1 and GPT-6.2 Sol ($2/$10) succeed it.",
       "flagged": true,
       "intel_v41": 59,
       "price_history": [
@@ -195,8 +195,10 @@
       "aa_blended": 0.0,
       "aa_index": "56",
       "intel_v41": 56,
-      "notes": "Promo price to Jan; 3rd Flash in 2 months. Fastest output measured (385 t/s).",
-      "flagged": true
+      "notes": "Promo price to Jan; 3rd Flash in 2 months. Fastest output measured (385 t/s). Google deprecated gemini-3.7-flash on Oct 8, 2026 and sends its API requests to gemini-3.8-flash, billed at $0.75/$3.75 through Dec 31, 2026 and $1.50/$7.50 from Jan 1, 2027.",
+      "flagged": true,
+      "superseded_by": "Gemini 3.8 Flash",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -358,10 +360,10 @@
       "output_per_m": 4.0,
       "aa_blended": 0.7,
       "aa_index": "54",
-      "notes": "4× verbosity vs. avg → real ~$7–8/M adj. K3 (2.8T, 1M ctx) launched Jul 16 — no US-hosted rate yet. Moonshot launched Kimi K3 (2.8T, 1M ctx) on July 16, 2026, now US-hosted at $3/$15; K2.6 remains the cheaper tier at $0.95/$4.00.",
+      "notes": "4× verbosity vs. avg → real ~$7–8/M adj. K3 (2.8T, 1M ctx) launched Jul 16 — no US-hosted rate yet. Moonshot launched Kimi K3 (2.8T, 1M ctx) on July 16, 2026, now US-hosted at $3/$15; K2.6 remains the cheaper tier at $0.95/$4.00. Moonshot is retiring all K2-series models by the end of December 2026; Kimi K3.1 Pro ($2/$10) is the current flagship.",
       "flagged": true,
       "intel_v41": 44,
-      "superseded_by": "Kimi K3",
+      "superseded_by": "Kimi K3.1 Pro",
       "deprecated": true
     },
     {
@@ -709,10 +711,10 @@
       "output_per_m": 1.2,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "MIT-licensed multimodal MoE; US-hosted rate shown is Fireworks ($0.22/$0.66); DeepSeek's own CN-direct API is $0.15/$0.60 off-peak, $0.30/$1.20 peak. <cite index=\"52-4\">On 17 October 2026, deepseek-flash was updated to V4.1-Flash-1017 at the same price.</cite>",
+      "notes": "MIT-licensed multimodal MoE; US-hosted rate shown is Fireworks ($0.22/$0.66); DeepSeek's own CN-direct API is $0.15/$0.60 off-peak, $0.30/$1.20 peak. <cite index=\"52-4\">On 17 October 2026, deepseek-flash was updated to V4.1-Flash-1017 at the same price.</cite> Since Dec 14, 2026, the deepseek-flash model ID serves the V4.1-Flash-1214 build, still at $0.30/$1.20 peak and $0.15/$0.60 off-peak.",
       "flagged": false,
       "intel_v41": null,
-      "superseded_by": "DeepSeek V4.1 Flash 1017",
+      "superseded_by": "DeepSeek V4.1 Flash 1214",
       "deprecated": true,
       "price_history": [
         {
@@ -1108,9 +1110,11 @@
       "output_per_m": 1.2,
       "aa_blended": 0.0,
       "aa_index": "39.5",
-      "notes": "October 17 refresh of V4.1 Flash; DeepSeek's first-party peak API rate ($0.15/$0.60 off-peak), open MIT weights on Hugging Face.",
+      "notes": "October 17 refresh of V4.1 Flash; DeepSeek's first-party peak API rate ($0.15/$0.60 off-peak), open MIT weights on Hugging Face. On Dec 14, 2026, DeepSeek replaced V4.1-Flash-1017 with the 1214 checkpoint behind deepseek-flash. The API calls and prices stayed the same, and MIT weights were published.",
       "flagged": false,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "DeepSeek V4.1 Flash 1214",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -1211,7 +1215,7 @@
       "output_per_m": 10.0,
       "aa_blended": 0.0,
       "aa_index": "55 on AA Intelligence Index v4.3.2 at launch (#4 overall); the live AA page now shows 46 on the newer v5.0 index",
-      "notes": "Moonshot API lists $2/$10 per 1M with $0.20/M cache read, a third below Kimi K3's $3/$15. Released Oct 23, 2026 as a post-trained successor to Kimi K3; weights promised Nov 4, 2026.",
+      "notes": "The Moonshot API lists $2/$10 per 1M with a $0.20/M cache read, a third below Kimi K3's $3/$15. Released Oct 23, 2026 as a post-trained successor to Kimi K3. Open weights have been on Hugging Face since Nov 4, 2026.",
       "flagged": true,
       "intel_v41": null
     },
@@ -1282,7 +1286,7 @@
       "output_per_m": 20.0,
       "aa_blended": 0.0,
       "aa_index": "60 (high)",
-      "notes": "Generally available Nov 10, 2026. The intro rate is not undated: <cite index=\"23-1,23-2\">Carbon and Argon carry introductory rates of $2/$10 through November 30, 2026, and both double to $4/$20 on December 1.</cite> AA Intelligence Index: 60 (high).",
+      "notes": "Generally available Nov 10, 2026. The $2/$10 intro rate ended Nov 30, 2026; standard pricing has been $4/$20 ($0.20 cached input) since Dec 1, 2026. It also absorbs gemini-4-argon traffic from Dec 15, 2026. AA Intelligence Index: 60 (high).",
       "flagged": true,
       "intel_v41": null,
       "price_history": [
@@ -1448,9 +1452,11 @@
       "output_per_m": 0.5,
       "aa_blended": 0.0,
       "aa_index": "36",
-      "notes": "Meta's smallest Muse model for high-volume agent execution; $0.10/$0.50 up to 200K input then $0.30/$1.50, cached input $0.004/M, 512K max output.",
+      "notes": "Meta's smallest Muse model for high-volume agent execution; $0.10/$0.50 up to 200K input then $0.30/$1.50, cached input $0.004/M, 512K max output. Meta released Muse Ember 1.1 on Dec 8, 2026. It is free through Dec 15 and costs $0.07/$0.35 from Dec 16, 30% below Ember 1.0's $0.10/$0.50.",
       "flagged": false,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "Muse Ember 1.1",
+      "deprecated": true
     },
     {
       "cluster": "chinese",
@@ -1696,6 +1702,73 @@
       "aa_blended": 0.0,
       "aa_index": "40",
       "notes": "Final release of Step 5 at the same price as the Preview ($1.00/$2.70, cached $0.10), with the same rate on Together AI.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "GPT-6.3 Astra",
+      "vendor": "OpenAI · 2026-12-11",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "oai"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1.05M",
+      "input_per_m": 8.0,
+      "output_per_m": 40.0,
+      "aa_blended": 0.0,
+      "aa_index": "64",
+      "notes": "Released Dec 11, 2026 at the same $8/$40 price as GPT-6.2 Astra; cached input costs $0.40, and it is the first Astra model with native audio and video understanding.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "Muse Ember 1.1",
+      "vendor": "Meta · 2026-12-08",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 0.07,
+      "output_per_m": 0.35,
+      "aa_blended": 0.0,
+      "aa_index": "40.8",
+      "notes": "Free on the Meta Model API through Dec 15, 2026; list price is $0.07/$0.35 from Dec 16, 30% below Ember 1.0, with no long-context surcharge.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "chinese",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "vendor": "DeepSeek · 2026-12-14 · MIT",
+      "badges": [
+        {
+          "label": "Open",
+          "type": "open"
+        },
+        {
+          "label": "CN",
+          "type": "chinese"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 0.3,
+      "output_per_m": 1.2,
+      "aa_blended": 0.0,
+      "aa_index": "32",
+      "notes": "Replaces V4.1 Flash 1017 behind the deepseek-flash API name with pricing unchanged: $0.30/$1.20 at peak and half that ($0.15/$0.60) off-peak.",
       "flagged": false,
       "intel_v41": null
     }
