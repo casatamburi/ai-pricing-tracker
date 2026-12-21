@@ -8,7 +8,7 @@
       "output_tokens": 400000,
       "cache_hit_fraction_of_input": 0.1
     },
-    "last_updated": "2026-12-15"
+    "last_updated": "2026-12-21"
   },
   "models": [
     {
@@ -507,9 +507,11 @@
       "output_per_m": 4.0,
       "aa_blended": 0.7,
       "aa_index": "—",
-      "notes": "No major Western-hosted option at scale yet.",
+      "notes": "No major Western-hosted option at scale yet. Moonshot's own API is retiring the whole K2 series by the end of December 2026; kimi-k2.6 is listed for a switch to kimi-k3.1-pro.",
       "flagged": false,
-      "intel_v41": 44
+      "intel_v41": 44,
+      "superseded_by": "Kimi K3.1 Pro",
+      "deprecated": true
     },
     {
       "cluster": "reference",
@@ -833,9 +835,11 @@
       "output_per_m": 20.0,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "Anthropic priced Opus 5.5 at $4/$20 per 1M tokens (20% below Opus 5's $5/$25) with cache reads cut 60% to $0.20/M.",
+      "notes": "Anthropic priced Opus 5.5 at $4/$20 per 1M tokens (20% below Opus 5's $5/$25) with cache reads cut 60% to $0.20/M. Anthropic released Claude Opus 5.6 (claude-opus-5-6) on Dec 21, 2026 at the same $4/$20 as Opus 5.5.",
       "flagged": false,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "Claude Opus 5.6",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -948,9 +952,11 @@
       "output_per_m": 10.0,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "Second model in the Claude 5.5 family at unchanged Sonnet 5 pricing ($2/$10, $0.20 cache read); Anthropic cites 70.6% on Terminal-Bench 4.0.",
+      "notes": "Second model in the Claude 5.5 family at unchanged Sonnet 5 pricing ($2/$10, $0.20 cache read); Anthropic cites 70.6% on Terminal-Bench 4.0. Anthropic released Claude Sonnet 5.6 on Dec 21, 2026 at the same $2/$10 as Sonnet 5.5, and made it the default on the free plan.",
       "flagged": true,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "Claude Sonnet 5.6",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -1214,8 +1220,8 @@
       "input_per_m": 2.0,
       "output_per_m": 10.0,
       "aa_blended": 0.0,
-      "aa_index": "55 on AA Intelligence Index v4.3.2 at launch (#4 overall); the live AA page now shows 46 on the newer v5.0 index",
-      "notes": "The Moonshot API lists $2/$10 per 1M with a $0.20/M cache read, a third below Kimi K3's $3/$15. Released Oct 23, 2026 as a post-trained successor to Kimi K3. Open weights have been on Hugging Face since Nov 4, 2026.",
+      "aa_index": "47 (46.6)",
+      "notes": "The Moonshot API lists $2/$10 per 1M with a $0.20/M cache read. Released Oct 23, 2026 as a post-trained successor to Kimi K3; open weights on Hugging Face since Nov 4, 2026. Artificial Analysis Intelligence Index about 47 (46.6).",
       "flagged": true,
       "intel_v41": null
     },
@@ -1410,9 +1416,11 @@
       "output_per_m": 7.5,
       "aa_blended": 0.0,
       "aa_index": "54 (xhigh); 51 (high)",
-      "notes": "Fast agentic tier replacing Gemini 3.8 Flash, at a flat $1.50/$7.50 with $0.075 cached input. <cite index=\"23-5\">It scores 51 (High) to 54 (Xhigh) on the Artificial Analysis Intelligence Index.</cite>",
+      "notes": "Fast agentic tier replacing Gemini 3.8 Flash, at a flat $1.50/$7.50 with $0.075 cached input. <cite index=\"23-5\">It scores 51 (High) to 54 (Xhigh) on the Artificial Analysis Intelligence Index.</cite> Gemini Helium (gemini-helium) became generally available Dec 18, 2026 as Hydrogen's successor at the same $1.50/$7.50; Hydrogen has no shutdown date yet.",
       "flagged": true,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "Gemini Helium",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -1496,9 +1504,11 @@
       "output_per_m": 40.0,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "OpenAI's new flagship at $8/$40, 20% below GPT-6 Astra, with a 1.05M token context window.",
+      "notes": "OpenAI's new flagship at $8/$40, 20% below GPT-6 Astra, with a 1.05M token context window. OpenAI released GPT-6.3 Astra on Dec 11, 2026 at the same $8/$40 ($0.40 cached) as GPT-6.2 Astra.",
       "flagged": false,
-      "intel_v41": null
+      "intel_v41": null,
+      "superseded_by": "GPT-6.3 Astra",
+      "deprecated": true
     },
     {
       "cluster": "western",
@@ -1625,9 +1635,9 @@
       "input_per_m": 0.8,
       "output_per_m": 3.1,
       "aa_blended": 0.0,
-      "aa_index": "47",
-      "notes": "Replaces MiniMax M3; first-party API at $0.80 in / $3.10 out with cached input at $0.05, and the weights have not been released yet.",
-      "flagged": false,
+      "aa_index": "47 (46.7, v5.0.2, max effort)",
+      "notes": "Replaces MiniMax M3; first-party API at $0.80 in / $3.10 out, cached input $0.05; weights not released yet. Artificial Analysis Intelligence Index about 47 (46.7, v5.0.2, max effort), level with Kimi K3.1 Pro.",
+      "flagged": true,
       "intel_v41": null
     },
     {
@@ -1650,9 +1660,9 @@
       "input_per_m": 1.4,
       "output_per_m": 4.4,
       "aa_blended": 0.0,
-      "aa_index": "—",
-      "notes": "Public pay-as-you-go API opened Dec 2 at the same price as GLM-5.3 ($1.40/$4.40, cached $0.26); OpenRouter's card shows $1.20/$4.00.",
-      "flagged": false,
+      "aa_index": "42",
+      "notes": "Public pay-as-you-go API opened Dec 2 at the same price as GLM-5.3 ($1.40/$4.40, cached $0.26). Artificial Analysis Intelligence Index: 42; about $5.08 per index task because it uses many tokens.",
+      "flagged": true,
       "intel_v41": null
     },
     {
@@ -1721,9 +1731,9 @@
       "input_per_m": 8.0,
       "output_per_m": 40.0,
       "aa_blended": 0.0,
-      "aa_index": "64",
-      "notes": "Released Dec 11, 2026 at the same $8/$40 price as GPT-6.2 Astra; cached input costs $0.40, and it is the first Astra model with native audio and video understanding.",
-      "flagged": false,
+      "aa_index": "61 (Max effort, current AA index version)",
+      "notes": "Released Dec 11, 2026 at the same $8/$40 as GPT-6.2 Astra; cached input $0.40; over 272K input the whole request bills at $16/$60. Artificial Analysis Intelligence Index: 61 (Max), 59 (Xhigh), 58 (High).",
+      "flagged": true,
       "intel_v41": null
     },
     {
@@ -1769,6 +1779,90 @@
       "aa_blended": 0.0,
       "aa_index": "32",
       "notes": "Replaces V4.1 Flash 1017 behind the deepseek-flash API name with pricing unchanged: $0.30/$1.20 at peak and half that ($0.15/$0.60) off-peak.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "Gemini Helium",
+      "vendor": "Google · 2026-12-18",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 1.5,
+      "output_per_m": 7.5,
+      "aa_blended": 0.0,
+      "aa_index": "55 (xhigh)",
+      "notes": "Replaces Gemini 4 Hydrogen at the same list price; cached input is $0.075/M.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "Mistral 5 Flash",
+      "vendor": "Mistral (with NVIDIA) · 2026-12-17 · Mistral Ecosystem Open-Weight 5 (modified MIT)",
+      "badges": [
+        {
+          "label": "Open",
+          "type": "open"
+        }
+      ],
+      "architecture": "MoE",
+      "active_params": "24B / 422B",
+      "context": "1M",
+      "input_per_m": 0.21,
+      "output_per_m": 0.6,
+      "aa_blended": 0.0,
+      "aa_index": "40",
+      "notes": "Open-weight preview on Mistral's first-party API; cached input is $0.025/M.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
+      "name": "Mistral 5 Nano",
+      "vendor": "Mistral (with NVIDIA) · 2026-12-17 · Mistral Ecosystem Open-Weight 5 (modified MIT)",
+      "badges": [
+        {
+          "label": "Open",
+          "type": "open"
+        }
+      ],
+      "architecture": "MoE",
+      "active_params": "6.7B / 95B",
+      "context": "1M",
+      "input_per_m": 0.105,
+      "output_per_m": 0.3,
+      "aa_blended": 0.0,
+      "aa_index": "36",
+      "notes": "Open-weight preview priced at exactly half of Mistral 5 Flash; cached input is $0.0125/M.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "usopen",
+      "name": "INTELLECT-4",
+      "vendor": "Prime Intellect · 2026-12-18 · MIT",
+      "badges": [
+        {
+          "label": "Open",
+          "type": "open"
+        }
+      ],
+      "architecture": "MoE",
+      "active_params": "13B / 284B",
+      "context": "1M",
+      "input_per_m": 0.1,
+      "output_per_m": 0.4,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "Post-trained from DeepSeek-V4-Flash-Base; OpenRouter price, plus a free tier that collects traces.",
       "flagged": false,
       "intel_v41": null
     }
