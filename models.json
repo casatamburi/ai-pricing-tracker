@@ -843,6 +843,27 @@
     },
     {
       "cluster": "western",
+      "name": "Claude Opus 5.6",
+      "vendor": "Anthropic · 2026-12-21 · closed",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 4.0,
+      "output_per_m": 20.0,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "Released Dec 21, 2026 (claude-opus-5-6) at the same $4/$20 per 1M tokens as Opus 5.5, cache hits $0.20/M (platform.claude.com/docs/en/about-claude/pricing). Row added by hand 2026-12-21: the weekly agent marked Opus 5.5 superseded by it without adding the row.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "western",
       "name": "Grok 4.7",
       "vendor": "xAI · 2026-09-21 · closed",
       "badges": [
@@ -957,6 +978,27 @@
       "intel_v41": null,
       "superseded_by": "Claude Sonnet 5.6",
       "deprecated": true
+    },
+    {
+      "cluster": "western",
+      "name": "Claude Sonnet 5.6",
+      "vendor": "Anthropic · 2026-12-21 · closed",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 2.0,
+      "output_per_m": 10.0,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "Released Dec 21, 2026 at the same $2/$10 per 1M tokens as Sonnet 5.5, cache hits $0.10/M (platform.claude.com/docs/en/about-claude/pricing); default model on the free plan. Row added by hand 2026-12-21: the weekly agent marked Sonnet 5.5 superseded by it without adding the row.",
+      "flagged": false,
+      "intel_v41": null
     },
     {
       "cluster": "western",
