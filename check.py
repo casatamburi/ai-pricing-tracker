@@ -268,6 +268,14 @@ def merge(store, news, audit, today):
             continue
         if old.get("superseded_by") == sup.get("new_name"):
             continue
+        # the successor must be a row in the file (new models were merged above): retiring a model in favour of one
+        # that is not here leaves its line with no live row (21/12: Opus and Sonnet 5.5 -> 5.6, no 5.6 rows)
+        succ = by_name.get(sup.get("new_name"))
+        if not succ or succ.get("deprecated"):
+            report["rejected"].append((sup.get("old_name", "?"),
+                                       f"superseded by {sup.get('new_name')!r}, which is not a live row in the file: "
+                                       "old row left live, add the new model first"))
+            continue
         old["superseded_by"] = sup.get("new_name", "")
         old["deprecated"] = True
         note = sup.get("note", "")
