@@ -1060,12 +1060,12 @@
       "architecture": "MoE",
       "active_params": "—",
       "context": "1M",
-      "input_per_m": 0.15,
-      "output_per_m": 0.5,
+      "input_per_m": 2.1,
+      "output_per_m": 6.6,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "Fast/small tier of GLM-5.3 at Z.ai's listed $0.15/$0.50 (flash-class rate); third-party hosts quote higher.",
-      "flagged": true,
+      "notes": "Fast-serving tier of GLM-5.3 at US hosts: $2.10 input / $6.60 output per 1M (cached $0.39 on Fireworks, $0.21 on Baseten), 1.5x GLM-5.3's $1.40/$4.40. Not GLM-5.3-Flash: the $0.15/$0.50 rate on Z.ai's price list (docs.z.ai/guides/overview/pricing) is Flash's, and Z.ai lists no Fast tier of its own. Corrected by hand 2026-12-21.",
+      "flagged": false,
       "intel_v41": null
     },
     {
