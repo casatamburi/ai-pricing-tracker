@@ -19,6 +19,8 @@ import json, os, smtplib, ssl, subprocess, sys
 from datetime import date
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+import time
+import urllib.error
 import urllib.request
 
 API_KEY = os.environ["ANTHROPIC_API_KEY"]
@@ -138,6 +140,10 @@ RULES:
 """
 
 
+RETRIES = 3
+RETRY_STATUS = {429, 500, 502, 503, 504, 529}   # rate limit, server error, overloaded
+
+
 def call_claude(prompt, max_tokens=4000):
     body = {
         "model": MODEL,
@@ -154,8 +160,27 @@ def call_claude(prompt, max_tokens=4000):
             "anthropic-version": "2023-06-01",
         },
     )
-    with urllib.request.urlopen(req, timeout=300) as r:
-        data = json.loads(r.read())
+    data = None
+    for attempt in range(1, RETRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                data = json.loads(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            # the API's own error body names the cause (credit, key, model, overload); the key is never in it
+            detail = e.read().decode("utf-8", "replace")[:600]
+            if e.code in RETRY_STATUS and attempt < RETRIES:
+                wait = float(e.headers.get("retry-after") or 0) or 30 * attempt
+                print(f"API HTTP {e.code}, try {attempt}/{RETRIES}, retrying in {wait}s: {detail}", flush=True)
+                time.sleep(min(wait, 120))
+                continue
+            raise RuntimeError(f"API HTTP {e.code}: {detail}") from None
+        except urllib.error.URLError as e:
+            if attempt < RETRIES:
+                print(f"API unreachable, try {attempt}/{RETRIES}: {e.reason}", flush=True)
+                time.sleep(30 * attempt)
+                continue
+            raise RuntimeError(f"API unreachable: {e.reason}") from None
     text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
     text = text.replace("```json", "").replace("```", "").strip()
     start, end = text.find("{"), text.rfind("}")
@@ -362,10 +387,12 @@ def main():
         news = call_claude(NEWS_PROMPT.format(current_list=current_list))
     except Exception as e:
         errors.append(f"NEWS pass failed: {e}")
+        print(errors[-1], flush=True)
     try:
         audit = call_claude(AUDIT_PROMPT.format(audit_list=audit_list), max_tokens=6000)
     except Exception as e:
         errors.append(f"AUDIT pass failed: {e}")
+        print(errors[-1], flush=True)
 
     if len(errors) == 2:
         send_mail("⚠ Token pricing agent — ERROR",
