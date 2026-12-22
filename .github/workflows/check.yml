@@ -7,30 +7,27 @@ on:
     # Deliberately off the top of the hour: :00 slots are the most congested on
     # GitHub's shared scheduler and get delayed (or dropped) far more often.
     - cron: "44 6 * * 1"   # every Monday 06:44 UTC = 08:44 CEST (summer) / 07:44 CET (winter)
+  workflow_dispatch: {}     # manual run from the Actions tab (runs the agent)
   push:
     branches: [main]
-    # Publish data edits immediately instead of waiting for the next Monday.
-    # This path runs the deploy only — no API call, no email.
+    # GitHub Pages now serves only privacy.html, the privacy policy that the
+    # Daily Macro Gmail app's Google consent screen links to. The pricing page
+    # was retired on 22/12/2026: the AI Bubble Dashboard reads models.json.
     paths:
-      - models.json
-      - index.html
-      - logo.b64
-      - render.py
+      - privacy.html
       - .github/workflows/check.yml
-  workflow_dispatch: {}     # manual run from the Actions tab (also runs the agent)
 
 permissions:
-  contents: write           # to commit regenerated files
+  contents: write           # to commit models.json
   pages: write
   id-token: write
 
-# Never let a scheduled run and a push-deploy fight over Pages.
 concurrency:
-  group: pages-${{ github.ref }}
+  group: tracker-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  # The agent: two LLM passes + merge + email. Skipped on push, so pushing data
+  # The agent: two LLM passes + merge + email + commit. Never on push, so a push
   # never costs an API call or sends mail.
   agent:
     if: github.event_name != 'push'
@@ -48,14 +45,20 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-          PAGES_URL: ${{ secrets.PAGES_URL }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
         run: python check.py
+
+      - name: Sanity-check the data before committing
+        run: |
+          python -c "import json; d=json.load(open('models.json',encoding='utf-8')); \
+            assert d['models'], 'no models'; \
+            print('ok:', len(d['models']), 'models')"
 
       - name: Commit changes if any
         run: |
           git config user.name  "pricing-agent"
           git config user.email "actions@github.com"
-          git add models.json index.html
+          git add models.json
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
@@ -63,38 +66,23 @@ jobs:
             git push
           fi
 
-  # Build the artifact from whatever is on main now. Runs after the agent on a
-  # scheduled/manual run, and on its own for a push.
-  build:
-    needs: [agent]
-    if: always() && (needs.agent.result == 'success' || needs.agent.result == 'skipped')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main           # pick up the agent's own commit from this run
-
-      - name: Sanity-check the data before publishing
-        run: |
-          python -c "import json; d=json.load(open('models.json',encoding='utf-8')); \
-            assert d['models'], 'no models'; \
-            print('ok:', len(d['models']), 'models')"
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: .
-
-  deploy:
-    needs: build
-    # Explicit override required: a skipped job propagates "skipped" transitively
-    # down the whole needs chain, so without this the deploy is silently skipped
-    # on push runs (where `agent` is intentionally skipped) and nothing ships.
-    if: always() && needs.build.result == 'success'
+  # Pages serves privacy.html alone; the site root is a 404. Runs only on a push
+  # that changes privacy.html or this file.
+  privacy-page:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+
+      - name: Keep only the privacy page
+        run: mkdir _site && cp privacy.html _site/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
       - id: deployment
         uses: actions/deploy-pages@v5

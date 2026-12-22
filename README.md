@@ -1,9 +1,10 @@
 # Agentic Token Pricing — Auto-Updating Tracker
 
 Fully automated. Every Monday 06:44 UTC the agent searches the web for new model
-releases / price changes, updates the data, regenerates the page, and emails you
-the link. **Blended costs and bar widths are computed in Python — never by the LLM —**
-so the math is always correct. The LLM only extracts raw facts (names, prices, context).
+releases / price changes, updates `models.json` and emails you what changed. The
+AI Bubble Dashboard reads `models.json` from this repo and shows the prices; the
+GitHub Pages pricing page was retired on 22/12/2026. **Blended costs are computed in
+Python — never by the LLM —** so the math is always correct. The LLM only extracts raw facts (names, prices, context).
 
 > **Structure:** the workflow lives at `.github/workflows/check.yml`. Keep that
 > path exactly — GitHub Actions only discovers workflows under `.github/workflows/`.
@@ -13,10 +14,9 @@ so the math is always correct. The LLM only extracts raw facts (names, prices, c
 | File | Role |
 |---|---|
 | `models.json` | Source of truth — raw facts only |
-| `render.py` | Deterministic renderer: computes blended cost + bars, emits `index.html` |
-| `check.py` | Weekly agent: web search → extract facts → merge → render → email |
-| `.github/workflows/check.yml` | Cron + commit + deploy to GitHub Pages |
-| `index.html` | Generated output (served by Pages) |
+| `check.py` | Weekly agent: web search → extract facts → merge → email |
+| `.github/workflows/check.yml` | Cron + commit; on a push, serves `privacy.html` on Pages |
+| `privacy.html` | Privacy policy of the Daily Macro Gmail app (Google's consent screen links to it); the only page Pages serves |
 
 ## One-time setup (~15 min)
 
@@ -42,16 +42,15 @@ Settings → Secrets and variables → Actions → New repository secret. Add:
 | `GMAIL_USER` | your.address@gmail.com |
 | `GMAIL_APP_PASSWORD` | the 16-char app password |
 | `MAIL_TO` | where to send the alert (can be the same gmail) |
-| `PAGES_URL` | `https://<user>.github.io/<repo>/` (fill after step 5) |
+| `DASHBOARD_URL` | the dashboard page linked from the weekly email |
 
-### 5. Enable GitHub Pages
+### 5. GitHub Pages (privacy page only)
 - Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-- After the first workflow run, your URL is `https://<user>.github.io/<repo>/`.
-- Put that URL into the `PAGES_URL` secret.
+- A push that changes `privacy.html` or the workflow redeploys it.
 
 ### 6. Test it
 - Actions tab → "weekly-token-pricing" → Run workflow (manual trigger).
-- You should get an email within a few minutes and see `index.html` deployed.
+- You should get an email within a few minutes and a commit of `models.json` if anything changed.
 
 ## DST note
 GitHub cron is UTC and ignores daylight saving. `44 6 * * 1` (Monday 06:44 UTC) =
@@ -66,7 +65,7 @@ minutes and occasionally skipped entirely. An odd minute off the hour is far
 more punctual.
 
 ## Editing manually
-Edit `models.json`, run `python render.py`, commit. Never hand-edit `index.html`.
+Edit `models.json` and commit. The dashboard picks it up on its next pull.
 
 ## Cost guardrail
 One Opus run with web search per week. If you want to cut cost, switch `MODEL`

@@ -7,15 +7,16 @@ PASS 2 - AUDIT (no time window): re-verify every listed price against current
          This is what catches changes older than 7 days, which pass 1 is
          structurally blind to.
 
-Both passes only ever return RAW FACTS. Blended cost and bar widths are
-computed later, in render.py, in deterministic Python — never by the LLM.
+Both passes only ever return RAW FACTS. Blended cost is computed downstream,
+by the AI Bubble Dashboard that reads models.json, in deterministic Python —
+never by the LLM. (The GitHub Pages pricing page was retired on 22/12/2026.)
 
 Everything is automatic: there is no human gate. Safety comes from Python-side
 validation (price bounds, mandatory source URL) plus a full price_history audit
 trail, not from a person confirming each row. Anything the validator rejects is
 reported in the email instead of being silently applied.
 """
-import json, os, smtplib, ssl, subprocess, sys
+import json, os, smtplib, ssl, sys
 from datetime import date
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -27,7 +28,7 @@ API_KEY = os.environ["ANTHROPIC_API_KEY"]
 GMAIL_USER = os.environ["GMAIL_USER"]
 GMAIL_APP_PW = os.environ["GMAIL_APP_PASSWORD"]
 MAIL_TO = os.environ.get("MAIL_TO", GMAIL_USER)
-PAGES_URL = os.environ.get("PAGES_URL", "(set PAGES_URL secret)")
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "")   # the dashboard that shows these prices; a secret, kept out of this public repo
 
 MODEL = "claude-opus-5-5"   # 30/11/2026: from Opus 4.8 ($5/$25) to Opus 5.5 ($4/$20), official Anthropic price list
 
@@ -356,7 +357,7 @@ def build_email(news, audit, report, changed):
       <h2 style="margin:0 0 4px">Agentic Token Pricing — weekly check ({status})</h2>
       <p style="color:#475569;margin:0 0 4px"><b>News (7d):</b> {news.get('summary','—')}</p>
       <p style="color:#475569;margin:0 0 16px"><b>Audit (all rows):</b> {audit.get('audit_summary','—')}</p>
-      <p><b>Live page:</b> <a href="{PAGES_URL}">{PAGES_URL}</a></p>
+      {f'<p><b>Dashboard:</b> <a href="{DASHBOARD_URL}">AI Bubble Dashboard, AI Model Pricing tab</a></p>' if DASHBOARD_URL else ""}
       <h3 style="margin:16px 0 4px">New models</h3><ul>{new_rows}</ul>
       <h3 style="margin:16px 0 4px">Price updates applied</h3><ul>{upd_rows}</ul>
       <h3 style="margin:16px 0 4px">Supersessions</h3><ul>{sup_rows}</ul>
@@ -413,7 +414,6 @@ def main():
     store["meta"]["last_updated"] = today
     with open("models.json", "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, indent=2)
-    subprocess.run([sys.executable, "render.py"], check=True)
 
     status, body = build_email(news, audit, report, changed)
     if errors:
