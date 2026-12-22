@@ -295,12 +295,12 @@
       "architecture": "MoE multimodal",
       "active_params": "41B / 975B",
       "context": "1M",
-      "input_per_m": 1.87,
-      "output_per_m": 4.68,
+      "input_per_m": 1.2,
+      "output_per_m": 5.0,
       "aa_blended": 1.1,
       "aa_index": "41",
-      "notes": "Top US open on AA Index. 64K-ctx rate; 256K tier 2×. +50% price hike from Jul 17. Low verbosity (~1/3 Nemotron tokens).",
-      "flagged": true,
+      "notes": "Top US open on AA Index. Price is Modal's US-hosted rate (NVFP4 build): $1.20 input / $5.00 output per 1M, $0.27 cached (modal.com/pricing), the only seller on OpenRouter. The $1.87/$4.68 shown before was the 64K-context rate after the Jul 17 price rise. Low verbosity (~1/3 Nemotron tokens). Corrected by hand 2026-12-22.",
+      "flagged": false,
       "intel_v41": 41
     },
     {
@@ -316,11 +316,11 @@
       "architecture": "Dense multimodal",
       "active_params": "31B",
       "context": "262K",
-      "input_per_m": 0.08,
+      "input_per_m": 0.1,
       "output_per_m": 0.34,
       "aa_blended": 0.13,
       "aa_index": "~44",
-      "notes": "Self-hostable on 1× H100.",
+      "notes": "Self-hostable on 1× H100. Price is CoreWeave's US-hosted rate: $0.10 input / $0.34 output per 1M (coreweave.com/forge-pricing/inference-agents); no seller on OpenRouter is still at $0.08. Corrected by hand 2026-12-22.",
       "flagged": false,
       "intel_v41": 29,
       "price_history": [
@@ -747,13 +747,28 @@
       "architecture": "Multi-agent orchestrator",
       "active_params": "—",
       "context": "1M",
-      "input_per_m": 2.0,
-      "output_per_m": 6.0,
+      "input_per_m": 1.0,
+      "output_per_m": 4.5,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "Cost-tier orchestration model that routes tasks across a pool of open-weight and specialist models; hosted API only, not available in EU/EEA.",
+      "notes": "Cost-tier orchestration model that routes tasks across a pool of open-weight and specialist models; hosted API only, not available in EU/EEA. Price is v2.0, the default since Dec 15, 2026: $1.00 input / $4.50 output per 1M, $0.10 cached. v1.0 stays on sale at $2.00/$6.00, which OpenRouter still lists.",
       "flagged": false,
-      "intel_v41": null
+      "intel_v41": null,
+      "price_history": [
+        {
+          "date": "2026-12-15",
+          "from": {
+            "input_per_m": 2.0,
+            "output_per_m": 6.0
+          },
+          "to": {
+            "input_per_m": 1.0,
+            "output_per_m": 4.5
+          },
+          "source": "https://sakana.ai/sakana-code-release/",
+          "reason": "Fugu Max v2.0 replaced v1.0 as the default at half the input price; v1.0 stays on sale at $2.00/$6.00."
+        }
+      ]
     },
     {
       "cluster": "western",
@@ -1219,12 +1234,12 @@
       "architecture": "MoE",
       "active_params": "23B / 501B",
       "context": "1M",
-      "input_per_m": 0.25,
+      "input_per_m": 0.26,
       "output_per_m": 1.0,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "Reflection's first open-weight model for coding/agentic work; US-hosted pricing varies widely (OpenRouter $1.00/$3.00; Together/Kilo list $0.25/$1.00).",
-      "flagged": true,
+      "notes": "Reflection's first open-weight model for coding/agentic work. Price is CoreWeave's US-hosted rate: $0.26 input / $1.00 output per 1M, $0.04 cached (its live catalogue, trace.wandb.ai/inference/catalog/models; its web price page still says $0.30/$1.00). Baseten and DigitalOcean list $0.40/$1.20; Reflection's own API is on OpenRouter at $0.125/$0.40. Corrected by hand 2026-12-22.",
+      "flagged": false,
       "intel_v41": null,
       "price_history": [
         {
