@@ -8,7 +8,7 @@
       "output_tokens": 400000,
       "cache_hit_fraction_of_input": 0.1
     },
-    "last_updated": "2026-12-21"
+    "last_updated": "2026-12-28"
   },
   "models": [
     {
@@ -51,10 +51,10 @@
       "output_per_m": 25.0,
       "aa_blended": 4.1,
       "aa_index": "63 (max effort) / 61 (headline)",
-      "notes": "Half Fable 5 cost; 42/42 on IMO 2026. Now the AA Intelligence Index leader at 63 (max effort); 61 at headline/max in AA's launch writeup, narrowly ahead of Fable 5 (60) and GPT-5.6 Sol (59). Anthropic shipped Opus 5.5 (documented Sept 22, 2026) as the new flagship Opus tier at $4/$20 with $0.20/M cache reads, undercutting Opus 5's $5/$25.",
+      "notes": "Half Fable 5 cost; 42/42 on IMO 2026. Now the AA Intelligence Index leader at 63 (max effort); 61 at headline/max in AA's launch writeup, narrowly ahead of Fable 5 (60) and GPT-5.6 Sol (59). Anthropic shipped Opus 5.5 (documented Sept 22, 2026) as the new flagship Opus tier at $4/$20 with $0.20/M cache reads, undercutting Opus 5's $5/$25. Opus 5.6 came out Dec 21, 2026 at $4/$20. Opus 5 is still listed at $5/$25.",
       "flagged": true,
       "intel_v41": 63,
-      "superseded_by": "Claude Opus 5.5",
+      "superseded_by": "Claude Opus 5.6",
       "deprecated": true
     },
     {
@@ -74,10 +74,10 @@
       "output_per_m": 10.0,
       "aa_blended": 2.46,
       "aa_index": "52",
-      "notes": "Intro $2/$10 made permanent Aug 10. Anthropic released Sonnet 5.5 on Sept 28, 2026 at unchanged $2/$10 ($0.20 cache read), citing 70.6% on Terminal-Bench 4.0.",
+      "notes": "Intro $2/$10 made permanent Aug 10. Anthropic released Sonnet 5.5 on Sept 28, 2026 at unchanged $2/$10 ($0.20 cache read), citing 70.6% on Terminal-Bench 4.0. Sonnet 5.6 came out Dec 21, 2026 at $2/$10. Sonnet 5 is still listed at $2/$10.",
       "flagged": false,
       "intel_v41": 53,
-      "superseded_by": "Claude Sonnet 5.5",
+      "superseded_by": "Claude Sonnet 5.6",
       "deprecated": true
     },
     {
@@ -148,10 +148,10 @@
       "output_per_m": 12.0,
       "aa_blended": 0.0,
       "aa_index": "—",
-      "notes": "Jul 30: −20% price cut. 1M ctx, no surcharge. In OpenAI's own generational mapping GPT-6 Sol ($2/$10) is positioned as the successor to GPT-5.6 Terra ($2/$12).",
+      "notes": "Jul 30: −20% price cut. 1M ctx, no surcharge. In OpenAI's own generational mapping GPT-6 Sol ($2/$10) is positioned as the successor to GPT-5.6 Terra ($2/$12). Codex moved from GPT-5.6 Terra ($2/$12) to GPT-6.1 Terra ($1/$5) on Dec 23, 2026. GPT-5.6 Terra is still sold on the API.",
       "flagged": false,
       "intel_v41": 55,
-      "superseded_by": "GPT-6 Sol",
+      "superseded_by": "GPT-6.1 Terra",
       "deprecated": true
     },
     {
@@ -259,8 +259,8 @@
       "architecture": "MoE Mamba hybrid",
       "active_params": "55B / 550B",
       "context": "262K",
-      "input_per_m": 0.5,
-      "output_per_m": 2.2,
+      "input_per_m": 0.3,
+      "output_per_m": 1.2,
       "aa_blended": 0.52,
       "aa_index": "48",
       "notes": "API cap 262K. Free tier on OpenRouter.",
@@ -279,6 +279,19 @@
           },
           "source": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
           "reason": "OpenRouter's current US-hosted output rate is $2.20, not the listed $2.50 (input unchanged at $0.50); provider-dependent, AA median differs at $0.60/$2.75."
+        },
+        {
+          "date": "2026-12-28",
+          "from": {
+            "input_per_m": 0.5,
+            "output_per_m": 2.2
+          },
+          "to": {
+            "input_per_m": 0.3,
+            "output_per_m": 1.2
+          },
+          "source": "https://byteexplained.com/research/ai-observatory/models/nvidia-nemotron-3-ultra-550b-a55b/",
+          "reason": "OpenRouter's paid listing has been $0.30/$1.20 ($0.06 cached) since Dec 11, 2026. It had already moved from $0.50/$2.20 to $0.60/$2.40 on Oct 11. Sources disagree: freemodelboard confirms $0.30/$1.20 as of Dec 20, but felloai cites a lowest provider at $0.25/$2.00."
         }
       ]
     },
@@ -596,10 +609,10 @@
       "output_per_m": 50.0,
       "aa_blended": 0.0,
       "aa_index": "53 at max reasoning effort (AA v4.3.2); GPT-6.2 Astra successor scores ~62",
-      "notes": "OpenAI flagship, released Sept 3, 2026; standard $10/$50, cached input $1.00, cache writes $12.50; long-context (>272K) reprices to $20/$75. Now superseded by GPT-6.2 Astra (shipped Nov 17, 2026 at $8/$40, cached $0.40), which scores ~62 on the AA Intelligence Index vs GPT-6 Astra's 57; GPT-6 Astra's own $10/$50 rate is unchanged and it remains available.",
+      "notes": "OpenAI flagship, released Sept 3, 2026; standard $10/$50, cached input $1.00, cache writes $12.50; long-context (>272K) reprices to $20/$75. Now superseded by GPT-6.2 Astra (shipped Nov 17, 2026 at $8/$40, cached $0.40), which scores ~62 on the AA Intelligence Index vs GPT-6 Astra's 57; GPT-6 Astra's own $10/$50 rate is unchanged and it remains available. GPT-6.3 Astra (Dec 11, 2026, $8/$40) is OpenAI's current flagship. GPT-6 Astra stays on the list at $10/$50.",
       "flagged": true,
       "intel_v41": 53,
-      "superseded_by": "GPT-6.2 Astra",
+      "superseded_by": "GPT-6.3 Astra",
       "deprecated": true
     },
     {
@@ -1920,6 +1933,81 @@
       "aa_blended": 0.0,
       "aa_index": "—",
       "notes": "Post-trained from DeepSeek-V4-Flash-Base; OpenRouter price, plus a free tier that collects traces.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "chinese",
+      "name": "Kimi K3.2 Flash",
+      "vendor": "Moonshot AI · 2026-12-22 · weights not released",
+      "badges": [
+        {
+          "label": "Closed",
+          "type": "closed"
+        },
+        {
+          "label": "CN",
+          "type": "chinese"
+        }
+      ],
+      "architecture": "—",
+      "active_params": "—",
+      "context": "1M",
+      "input_per_m": 0.3,
+      "output_per_m": 1.2,
+      "aa_blended": 0.0,
+      "aa_index": "44",
+      "notes": "Moonshot's first Flash-tier model. It takes image and video input, and cached input costs $0.006/M. The public Kimi API was listed as sales-only at launch, but OpenRouter now lists it at the same rates.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "chinese",
+      "name": "Hy4.1 Flash",
+      "vendor": "Tencent · 2026-12-24 · Tencent Hy License (open weights)",
+      "badges": [
+        {
+          "label": "Open",
+          "type": "open"
+        },
+        {
+          "label": "CN",
+          "type": "chinese"
+        }
+      ],
+      "architecture": "MoE",
+      "active_params": "12B / 220B",
+      "context": "1M",
+      "input_per_m": 0.056,
+      "output_per_m": 0.225,
+      "aa_blended": 0.0,
+      "aa_index": "—",
+      "notes": "Prices are DeepInfra's US-hosted rate. Tencent's own list price is $0.07/$0.281, or CNY 0.5/2. Tencent's OpenRouter endpoint is 50% off ($0.035/$0.1405) until Dec 31.",
+      "flagged": false,
+      "intel_v41": null
+    },
+    {
+      "cluster": "chinese",
+      "name": "Ling-3.3-flash",
+      "vendor": "Ant Group / InclusionAI · 2026-12-26 · MIT",
+      "badges": [
+        {
+          "label": "Open",
+          "type": "open"
+        },
+        {
+          "label": "CN",
+          "type": "chinese"
+        }
+      ],
+      "architecture": "MoE",
+      "active_params": "25B / 560B",
+      "context": "1M",
+      "input_per_m": 0.3,
+      "output_per_m": 0.9,
+      "aa_blended": 0.0,
+      "aa_index": "41",
+      "notes": "Prices are DeepInfra's US-hosted FP4 rate, which is capped at a 262K context. Ant's own CN API charges RMB 2.2/8.8, about $0.33/$1.31 at roughly RMB 6.7 per USD.",
       "flagged": false,
       "intel_v41": null
     }
